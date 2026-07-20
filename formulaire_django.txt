@@ -1,0 +1,62 @@
+#1:Creer votre model avec tous les champs
+
+class User(models.Model):
+     nom=models.CharField()
+     prenom=models.CharField()	
+     age=models.IntField()
+    
+     def__str__(self):
+        return self.nom
+
+
+
+#2:Creer votre fichier forms.py dans l'application pour vos formulaires
+a-importer form
+b-importer le model
+
+def AjouterForm(forms.ModelForm):
+   class Meta: #class Meta pour dire a django ce ne sont pas des champs a remplir mais des contraintes
+        model = User
+        fields="__all__"  ou ["nom","prenom","age"]
+
+
+
+#3:Creer la view
+a-importer le models
+b-importer la fonction du formulaire
+c-importer le redirect dans shortcuts,il permettra apres avoir soumis le formulaire de rediriger vers une page
+d-importer messages de django.contrib pour afficher un petit message de success
+
+def Ajouter(request):
+   form=AjouterForm(request.POST)
+   if form.is_valid():
+      form.save()
+      messages.success(request,"enregistrement reussi") #ca renvoie un message
+      return redirect("home") ou return redirect("ajouter")  #c'est le name dans le url,il permet de retourner sur la page voulu apres avoir soumis le formulaire
+   else:
+      form = AjouterForm()
+   return render(request,"formulaire.html",{"formulaire":form})
+       
+
+
+#4:Creer le template formulaire
+<form ="POST">
+{% csrf_token %} # il ne faut jamais oublie le csrf_token
+
+{{formulaire.as_p}}
+<button type="submit">enregistrez</button>
+
+</form>
+
+
+
+#5:Configurer le url
+path('formulaire',views.Ajouter,name="ajouter")
+
+
+
+
+
+
+
+
