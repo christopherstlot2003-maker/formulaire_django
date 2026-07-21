@@ -14,7 +14,7 @@ class User(models.Model):
 a-importer form
 b-importer le model
 
-def AjouterForm(forms.ModelForm):
+class AjouterForm(forms.ModelForm):
    class Meta: #class Meta pour dire a django ce ne sont pas des champs a remplir mais des contraintes
         model = User
         fields="__all__"  ou ["nom","prenom","age"]
